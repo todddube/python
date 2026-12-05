@@ -1,7 +1,7 @@
 import os
 from azure.identity import DefaultAzureCredential
-from azure.mgmt.resource import SubscriptionClient
-from azure.mgmt.support import SupportManagementClient
+from azure.mgmt.resource.subscriptions import SubscriptionClient
+from azure.mgmt.support import MicrosoftSupport
 
 def get_open_support_tickets():
     credential = DefaultAzureCredential()
@@ -10,7 +10,7 @@ def get_open_support_tickets():
 
     for subscription in subscription_client.subscriptions.list():
         subscription_id = subscription.subscription_id
-        support_client = SupportManagementClient(credential, subscription_id)
+        support_client = MicrosoftSupport(credential, subscription_id)
         
         for ticket in support_client.support_tickets.list():
             if ticket.status == 'Open':
