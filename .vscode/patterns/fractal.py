@@ -1,7 +1,7 @@
 # Python code for Mandelbrot Fractal
 # Import necessary libraries
 from PIL import Image
-from numpy import complex_, array
+from numpy import complex128, array
 import colorsys
 
 # setting the width of the output image as 1024
